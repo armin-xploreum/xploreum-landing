@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xploreum - AI Travel Agent</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #1a3d2a;
+            --ink-night: #0a1a12;
+            --amber: #f5a623;
+            --font-display: "Poppins", sans-serif;
+            --font-body: "Poppins", sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: white;
+            color: var(--ink);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar */
+        nav {
+            position: relative;
+            z-index: 20;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            height: 1.75rem;
+        }
+
+        .menu-btn {
+            padding: 0.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            border-radius: 0.5rem;
+            transition: background 0.2s;
+        }
+
+        .menu-btn:hover {
+            background: rgba(26, 61, 42, 0.05);
+        }
+
+        .cta-secondary {
+            display: none;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.875rem;
+            color: var(--ink);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .cta-secondary:hover {
+            color: var(--ink-night);
+        }
+
+        .cta-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #1a3d2a;
+            color: white;
+            padding: 0.625rem 1rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: background 0.2s;
+        }
+
+        .cta-primary:hover {
+            background: #0a1a12;
+        }
+
+        /* Hero Section */
+        main {
+            flex: 1;
+            position: relative;
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        .hero-grid {
+            display: grid;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .eyebrow {
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            color: rgba(26, 61, 42, 0.5);
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 2.25rem;
+            line-height: 1.2;
+            color: var(--ink);
+        }
+
+        .subheadline {
+            font-size: 1rem;
+            line-height: 1.75;
+            color: rgba(26, 61, 42, 0.7);
+        }
+
+        .cta-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .cta-main {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #1a3d2a;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: background 0.2s;
+            width: fit-content;
+        }
+
+        .cta-main:hover {
+            background: #0a1a12;
+        }
+
+        .cta-micro {
+            font-size: 0.875rem;
+            color: rgba(26, 61, 42, 0.5);
+        }
+
+        .proof {
+            padding-top: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: rgba(26, 61, 42, 0.6);
+        }
+
+        .proof-dot {
+            color: var(--amber);
+        }
+
+        .mobile-video-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        .mobile-video-wrapper {
+            width: 280px;
+        }
+
+        .mobile-video {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.25));
+        }
+
+        /* Footer */
+        footer {
+            position: relative;
+            z-index: 20;
+            border-top: 1px solid rgba(26, 61, 42, 0.1);
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1.5rem 1.5rem;
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: rgba(26, 61, 42, 0.4);
+        }
+
+        .footer-logo {
+            height: 1.5rem;
+            opacity: 0.6;
+        }
+
+        .footer-year {
+            font-family: monospace;
+            font-size: 0.75rem;
+        }
+
+        /* Responsive */
+        @media (min-width: 640px) {
+            .nav-container {
+                padding: 1rem 1.5rem;
+            }
+
+            .logo {
+                height: 2rem;
+            }
+
+            .cta-secondary {
+                display: inline-flex;
+            }
+
+            .cta-primary {
+                padding: 0.75rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            .eyebrow {
+                font-size: 0.875rem;
+            }
+
+            .mobile-video-wrapper {
+                width: 320px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero-container {
+                padding: 5rem 4rem;
+            }
+
+            .hero-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 5rem;
+            }
+
+            .hero-content {
+                padding-left: 2rem;
+            }
+
+            h1 {
+                font-size: 3.75rem;
+            }
+
+            .subheadline {
+                font-size: 1.125rem;
+            }
+
+            .cta-main {
+                font-size: 1.125rem;
+            }
+
+            .mobile-video-wrapper {
+                width: 360px;
+            }
+
+            .mobile-video-container {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            h1 {
+                font-size: 4.5rem;
+            }
+
+            .subheadline {
+                font-size: 1.25rem;
+            }
+
+            .hero-content {
+                padding-left: 3rem;
+            }
+
+            .mobile-video-wrapper {
+                width: 400px;
+            }
+
+            .mobile-video-container {
+                justify-content: center;
+            }
+        }
+
+        /* Menu Icon */
+        .menu-icon {
+            width: 20px;
+            height: 20px;
+            stroke: var(--ink);
+            stroke-width: 2;
+        }
+
+        /* Arrow Icon */
+        .arrow-icon {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            stroke-width: 2;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="nav-container">
+            <!-- Left: Hamburger + Logo -->
+            <div class="nav-left">
+                <button class="menu-btn" onclick="alert('Menu functionality can be added with JavaScript')">
+                    <svg class="menu-icon" fill="none" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+                <img src="./Xploreum_-_Full_logo_-_GreenTransparentBackground.png" alt="Xploreum" class="logo" />
+            </div>
+
+            <!-- Right: CTAs -->
+            <div class="nav-right">
+                <a href="#" class="cta-secondary">
+                    <span>For Guide</span>
+                    <svg class="arrow-icon" fill="none" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+                <a href="https://app.xploreum.io" class="cta-primary">
+                    <span>Chat with X</span>
+                    <svg class="arrow-icon" fill="none" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main>
+        <div class="hero-container">
+            <div class="hero-grid">
+                <!-- Left: Hero Content -->
+                <div class="hero-content">
+                    <div>
+                        <div class="eyebrow">Meet X - Your AI Travel Agent</div>
+                        <h1>The trip that takes 16 hours to plan. Built in one conversation.</h1>
+                        <p class="subheadline">
+                            Ask X what you're chasing - the food, the trails, the quiet. It builds the whole trip on a live map: flights, lodging, gear, and the local experts who make it happen.
+                        </p>
+                    </div>
+
+                    <!-- CTA -->
+                    <div class="cta-section">
+                        <a href="https://app.xploreum.io" class="cta-main">
+                            <span>Ask X</span>
+                            <svg class="arrow-icon" style="width: 20px; height: 20px;" fill="none" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                        <p class="cta-micro">Free. No sign-up. No expertise needed.</p>
+
+                        <!-- Proof -->
+                        <div class="proof">
+                            <span class="proof-dot">●</span>
+                            <span>128 Xplorers. 46 Xperts. One week live.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Mobile Video -->
+                <div class="mobile-video-container">
+                    <div class="mobile-video-wrapper">
+                        <video class="mobile-video" autoplay loop muted playsinline preload="auto">
+                            <source src="./Mobile_App.mp4" type="video/mp4" />
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <img src="./Xploreum_-_Full_logo_-_GreenTransparentBackground.png" alt="Xploreum" class="footer-logo" />
+                <div class="footer-year">2026</div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
